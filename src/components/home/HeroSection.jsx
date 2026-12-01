@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { A11y, EffectCreative, Keyboard, Parallax } from 'swiper/modules'
-import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Globe, Mouse, Nut, Plane, Sparkles, Sprout } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Globe, Mouse, Nut, Ship, Sparkles, Sprout } from 'lucide-react'
 import HeroProduceStage from './HeroProduceStage'
 import HeroVisual from './HeroVisual'
 import Button from '@/components/ui/Button'
@@ -65,7 +65,7 @@ const themes = {
   },
 }
 
-const chipIcons = { fresh: Sprout, dry: Nut, exports: Plane }
+const chipIcons = { fresh: Sprout, dry: Nut, exports: Ship }
 
 // Splits a title at its italic accent, e.g. "Premium fresh fruits from | around the world."
 const withAccent = (title, accent) => {
@@ -206,7 +206,10 @@ function Slide({ slide, index, active }) {
     // Off-screen slides are inert, so keyboard focus never lands on a hidden button.
     <div
       inert={active ? undefined : ''}
-      className={cn('relative flex min-h-[max(30rem,calc(100svh-5.5rem))] flex-col overflow-hidden', theme.base)}
+      // Fills the screen below the top bar (h-10 + 1px border = 2.5625rem), the header (5rem) and the
+      // section's bottom padding. It must not overflow: useScrollSteps only steps slides while the
+      // whole hero fits the viewport, so any extra height turns wheel-to-slide off entirely.
+      className={cn('relative flex min-h-[max(30rem,calc(100svh-5.5rem-2.5625rem))] flex-col overflow-hidden', theme.base)}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {theme.glows.map((glow) => (
@@ -227,7 +230,8 @@ function Slide({ slide, index, active }) {
 
       <Container className="relative flex flex-1 flex-col justify-center gap-4 pb-20 pt-5 sm:gap-5 sm:pb-24 sm:pt-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-24 lg:pt-6">
         <div data-swiper-parallax="-30%" className="order-first lg:order-last lg:col-span-6">
-          <div className="relative mx-auto aspect-square h-[clamp(8rem,24svh,17rem)] lg:h-auto lg:w-[min(100%,calc(100svh-15rem),34rem)]">
+          {/* Sized from the screen height (less the top bar and header) so the slide never outgrows the viewport. */}
+          <div className="relative mx-auto aspect-square h-[clamp(6.5rem,calc(100svh-35rem),17rem)] lg:h-auto lg:w-[min(100%,calc(100svh-18rem),34rem)]">
             {slide.stage ? (
               <HeroProduceStage active={active} chipIcon={chipIcons[slide.id]} {...slide.stage} />
             ) : (

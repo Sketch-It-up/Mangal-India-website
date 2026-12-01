@@ -1,4 +1,4 @@
-import { Plane } from 'lucide-react'
+import { Sprout } from 'lucide-react'
 import RouteMap from '@/components/map/RouteMap'
 import EnquiryChecklist from '@/components/page/EnquiryChecklist'
 import PageHero from '@/components/page/PageHero'
@@ -6,15 +6,15 @@ import RelatedLinks from '@/components/page/RelatedLinks'
 import Seo from '@/components/seo/Seo'
 import Container from '@/components/ui/Container'
 import Reveal from '@/components/ui/Reveal'
-import { airExport } from '@/data/exports'
-import { airExportPage } from '@/data/pages'
+import { freshExport } from '@/data/exports'
+import { freshExportPage } from '@/data/pages'
 import { routeByPath } from '@/data/routes'
 
 const route = routeByPath['/exports/mangoes-and-vegetables/']
 
 const products = [
-  { slug: 'mangoes', heading: 'Mangoes', text: airExport.mangoes },
-  { slug: 'vegetables', heading: 'Fresh vegetables', text: airExport.vegetables },
+  { slug: 'mangoes', heading: 'Mangoes', text: freshExport.mangoes },
+  { slug: 'vegetables', heading: 'Fresh vegetables', text: freshExport.vegetables },
 ]
 
 const related = [
@@ -24,19 +24,19 @@ const related = [
   { label: 'Contact', to: '/contact/' },
 ]
 
-// Mangoes & Fresh Vegetables (Section 9): intro + air route → mangoes → vegetables →
+// Mangoes & Fresh Vegetables (Section 9): intro + export route → mangoes → vegetables →
 // what to include → CTA.
-export default function AirExportPage() {
+export default function FreshExportPage() {
   return (
     <>
       <Seo title={route.title} description={route.description} path={route.path} />
       <PageHero
         route={route}
         tone="gold"
-        eyebrow="Air Export"
-        intro={airExportPage.intro}
-        ctas={[airExportPage.cta, airExportPage.secondaryCta]}
-        visual={<RouteMap label="Mangoes · Fresh vegetables · By air" />}
+        eyebrow="Fresh Produce Export"
+        intro={freshExportPage.intro}
+        ctas={[freshExportPage.cta, freshExportPage.secondaryCta]}
+        visual={<RouteMap label="Mangoes · Fresh vegetables" />}
       />
 
       <section className="py-14 sm:py-20 lg:py-24">
@@ -54,7 +54,7 @@ export default function AirExportPage() {
                 </div>
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
-                    <Plane aria-hidden="true" className="h-3.5 w-3.5" /> By air
+                    <Sprout aria-hidden="true" className="h-3.5 w-3.5" /> Fresh export
                   </p>
                   <h2 className="mt-2 font-display text-3xl font-bold text-forest">{product.heading}</h2>
                   <p className="mt-3 text-[17px] leading-relaxed text-ink-muted">{product.text}</p>
@@ -68,9 +68,9 @@ export default function AirExportPage() {
       <section className="pb-16 sm:pb-24 lg:pb-28">
         <Container className="grid gap-6 lg:grid-cols-3">
           <EnquiryChecklist
-            heading={airExportPage.checklistHeading}
-            items={airExport.checklist}
-            cta={airExportPage.cta}
+            heading={freshExportPage.checklistHeading}
+            items={freshExport.checklist}
+            cta={freshExportPage.cta}
             className="lg:col-span-2"
           />
           <RelatedLinks links={related} />

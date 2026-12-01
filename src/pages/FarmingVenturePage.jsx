@@ -1,4 +1,4 @@
-import { BadgeCheck, MapPin, Ship, Sprout, Tractor } from 'lucide-react'
+import { BadgeCheck, Images, MapPin, Ship, Sprout, Tractor } from 'lucide-react'
 import CtaBand from '@/components/page/CtaBand'
 import PageHero from '@/components/page/PageHero'
 import Seo from '@/components/seo/Seo'
@@ -85,12 +85,47 @@ export default function FarmingVenturePage() {
                       </li>
                     ))}
                   </ul>
+                  {farm.gallery && (
+                    <a href={`#${farm.id}-photos`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-leaf-dark hover:underline">
+                      <Images aria-hidden="true" className="h-4 w-4" />
+                      See the farm in photos
+                    </a>
+                  )}
                 </article>
               </Reveal>
             ))}
           </div>
         </Container>
       </section>
+
+      {/* Photo galleries for individual farms (Shikrapur) */}
+      {farms
+        .filter((farm) => farm.gallery)
+        .map((farm) => (
+          <section key={farm.id} id={`${farm.id}-photos`} className="scroll-mt-24 bg-sage py-14 sm:py-20 lg:py-24">
+            <Container>
+              <SectionHeading eyebrow={farm.location} title={farm.gallery.heading} intro={farm.gallery.intro} />
+              <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+                {farm.gallery.photos.map((photo, i) => (
+                  <Reveal as="li" key={photo.src} delay={(i % 4) * 0.06}>
+                    <figure className="group relative h-full overflow-hidden rounded-2xl bg-forest-dark shadow-card">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] h-full w-full object-cover object-[50%_75%] transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2.5 pt-10 text-[13px] font-semibold leading-snug text-white sm:px-4 sm:pb-3 sm:text-sm">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                ))}
+              </ul>
+            </Container>
+          </section>
+        ))}
 
       {/* Field photos */}
       <section className="bg-forest py-20 text-white lg:py-24">
@@ -133,7 +168,7 @@ export default function FarmingVenturePage() {
         </Container>
       </section>
 
-      {/* Why we grow our own */}
+      {/* The grower-exporter advantage */}
       <section className="bg-sage py-14 sm:py-20 lg:py-24">
         <Container>
           <SectionHeading align="center" eyebrow="Grower-exporter" title={page.why.heading} />

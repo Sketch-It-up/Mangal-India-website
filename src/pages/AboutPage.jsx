@@ -78,7 +78,8 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Our range" title={aboutPage.range.heading} />
             <p className="mt-5 text-[17px] leading-relaxed text-ink-muted">{aboutPage.range.text}</p>
             <ul className="mt-10 grid grid-cols-4 gap-3 sm:grid-cols-5">
-              {allProducts.map((product) => (
+              {/* Only products with a photo; the rest would show a placeholder illustration. */}
+              {allProducts.filter((product) => product.image).map((product) => (
                 <li key={product.slug}>
                   <Link
                     to={product.category === 'fresh' ? '/products/fresh-fruits/' : '/products/dry-fruits/'}

@@ -10,10 +10,10 @@ export const riceVarieties = [
 
 export const riceEnquiryChecklist = ['Variety', 'Packaging type and size', 'Quantity', 'Destination', 'Target shipment window']
 
-export const airExport = {
-  mangoes: 'Premium Indian mangoes for importers, retailers and hospitality buyers, shipped by air for speed.',
-  vegetables: 'Premium fresh vegetables for Gulf buyers, shipped by air to preserve freshness.',
-  checklist: ['Product and variety', 'Quantity per shipment', 'Packaging requirement', 'Destination airport', 'Arrival window'],
+export const freshExport = {
+  mangoes: 'Premium Indian mangoes for importers, retailers and hospitality buyers, packed to arrive in great condition.',
+  vegetables: 'Premium fresh vegetables for Gulf buyers, handled with care to preserve freshness.',
+  checklist: ['Product and variety', 'Quantity per shipment', 'Packaging requirement', 'Destination port', 'Arrival window'],
 }
 
 export const dubaiShop = {

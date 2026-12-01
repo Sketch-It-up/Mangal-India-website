@@ -119,10 +119,10 @@ export const exportItems = [
     line: 'Basmati, 1121, non-basmati, Sona Masoori and other varieties.',
     to: '/exports/rice/',
   },
-  { slug: 'mangoes', name: 'Mangoes by Air', line: 'Premium mangoes shipped fresh.', to: '/exports/mangoes-and-vegetables/' },
+  { slug: 'mangoes', name: 'Mangoes', line: 'Premium mangoes shipped fresh.', to: '/exports/mangoes-and-vegetables/' },
   {
     slug: 'vegetables',
-    name: 'Fresh Vegetables by Air',
+    name: 'Fresh Vegetables',
     line: 'Premium vegetables for Gulf buyers.',
     to: '/exports/mangoes-and-vegetables/',
   },
