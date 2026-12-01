@@ -138,10 +138,10 @@ export const exportsPage = {
   rangeHeading: 'Our export range',
   range: [
     { slug: 'rice', title: 'Premium rice', text: 'Basmati, 1121, non-basmati, Sona Masoori and other varieties.', to: '/exports/rice/' },
-    { slug: 'mangoes', title: 'Mangoes by air', text: 'Premium mangoes shipped fresh.', to: '/exports/mangoes-and-vegetables/' },
+    { slug: 'mangoes', title: 'Mangoes', text: 'Premium mangoes shipped fresh.', to: '/exports/mangoes-and-vegetables/' },
     {
       slug: 'vegetables',
-      title: 'Fresh vegetables by air',
+      title: 'Fresh vegetables',
       text: 'Premium vegetables for Gulf buyers.',
       to: '/exports/mangoes-and-vegetables/',
     },
@@ -179,11 +179,11 @@ export const ricePage = {
   secondaryCta: { label: 'View All Exports', to: '/exports/' },
 }
 
-export const airExportPage = {
+export const freshExportPage = {
   intro:
-    'Fresh produce is a race against time. Mangal India exports premium mangoes and fresh vegetables by air, so they arrive fast and in great condition.',
+    'Fresh produce is a race against time. Mangal India exports premium mangoes and fresh vegetables, harvested and packed to arrive in great condition.',
   checklistHeading: 'What to include in your enquiry',
-  cta: { label: 'Send an Air-Export Enquiry', to: '/trade-with-us/international-buyers/?product=mangoes' },
+  cta: { label: 'Send an Export Enquiry', to: '/trade-with-us/international-buyers/?product=mangoes' },
   secondaryCta: { label: 'View All Exports', to: '/exports/' },
 }
 

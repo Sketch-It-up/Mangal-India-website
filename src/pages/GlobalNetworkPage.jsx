@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPinned, Plane } from 'lucide-react'
+import { ArrowRight, MapPinned, Ship } from 'lucide-react'
 import WorldMap from '@/components/map/WorldMap'
 import CtaBand from '@/components/page/CtaBand'
 import PageHero from '@/components/page/PageHero'
@@ -114,7 +114,7 @@ export default function GlobalNetworkPage() {
             <Reveal delay={0.08}>
               <div className="flex h-full flex-col rounded-[1.75rem] bg-forest p-8 text-white shadow-card">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold text-forest-dark">
-                  <Plane aria-hidden="true" className="h-6 w-6" />
+                  <Ship aria-hidden="true" className="h-6 w-6" />
                 </span>
                 <p className="mt-6 flex-1 text-[17px] leading-relaxed text-white/85">{supply.abroad}</p>
                 <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-gold">

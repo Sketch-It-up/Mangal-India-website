@@ -15,7 +15,7 @@ import { cn } from '@/lib/cn'
 import { itemListSchema } from '@/lib/schema'
 import { dryFruitCountries, freshFruitCountries } from '@/data/countries'
 import { productsPage } from '@/data/pages'
-import { allExportItems, dryFruits, freshFruits } from '@/data/products'
+import { dryFruits, exportItems, freshFruits } from '@/data/products'
 import { routeByPath } from '@/data/routes'
 import { site } from '@/data/site'
 
@@ -58,8 +58,8 @@ const sections = [
   {
     id: 'export',
     title: 'Export Range',
-    meta: 'Fruits, vegetables, rice, spices and coffee from India',
-    items: allExportItems,
+    meta: 'Fruits, vegetables and rice from India',
+    items: exportItems,
     cta: { label: 'Explore Exports', to: '/exports/' },
   },
 ]

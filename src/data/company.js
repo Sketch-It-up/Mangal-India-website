@@ -55,7 +55,7 @@ export const team = [
   { name: 'Nikhil Shelke', title: 'CTO', role: 'Chief Technology Officer', credential: 'MBA, IIM Ahmedabad', portrait: '/images/team/nikhil-shelke.jpg' },
   { name: 'Anand Singh', title: 'Head – Accounts', role: 'Accounts & finance', credential: '15 years of experience', portrait: '/images/team/anand-singh.jpg' },
   { name: 'Pandurang Ped', title: 'Head – Operations', role: 'Sourcing, shipments & distribution', credential: '12 years of experience', portrait: '/images/coo.jpg' },
-  { name: 'Sanket Pharate', title: 'Head – Sales', role: 'Sales & buyer relationships', credential: 'MBA', portrait: '/images/team/sanket-pharate.jpg' },
+  { name: 'Sanket Pharate', title: 'Head – Sales', role: 'Sales & buyer relationships', credential: 'MBA, Agribusiness Management', portrait: '/images/team/sanket-pharate.jpg' },
 ]
 
 export const teamPage = {
@@ -83,6 +83,21 @@ export const farms = [
     size: 'Over 10 acres',
     text: 'Our own pomegranate farm in Pune district, grown by us for export.',
     crops: ['Pomegranate'],
+    // Client's photos of the farm (November 2026), public/images/farm/shikrapur.
+    gallery: {
+      heading: 'Inside the Shikrapur Pomegranate Farm',
+      intro: 'Row after row of pomegranate trees on drip irrigation, with our own water reservoir alongside.',
+      photos: [
+        { n: 7, alt: 'Wide view over rows of pomegranate trees at the Shikrapur farm, lined with coconut palms.', caption: 'Pomegranate orchard at Shikrapur' },
+        { n: 6, alt: 'Pomegranate trees in neat rows beneath coconut palm fronds.', caption: 'Rows of pomegranate trees' },
+        { n: 8, alt: 'Close view of pomegranate trees with drip irrigation lines running along each row.', caption: 'Drip irrigation on every row' },
+        { n: 1, alt: 'The farm’s lined water reservoir, with palms and banana plants along its bank.', caption: 'Our own water reservoir' },
+        { n: 2, alt: 'Pomegranate trees planted in long, evenly spaced rows of red soil.', caption: 'Evenly spaced for healthy growth' },
+        { n: 4, alt: 'Rows of young pomegranate trees stretching towards the palm-lined edge of the farm.', caption: 'Over 10 acres under pomegranate' },
+        { n: 5, alt: 'A farm track beside a block of pomegranate trees, with coconut and mango trees nearby.', caption: 'Along the farm track' },
+        { n: 3, alt: 'Another view of the lined water reservoir that irrigates the orchard.', caption: 'Water for the orchard' },
+      ].map(({ n, ...photo }) => ({ ...photo, src: `/images/farm/shikrapur/pomegranate-${String(n).padStart(2, '0')}.jpg` })),
+    },
   },
 ]
 
@@ -121,7 +136,7 @@ export const farmingPage = {
   farmsHeading: 'Our live farms',
   farmsIntro: 'Both farms are live, grown for export, owned by us and run on our own investment.',
   why: {
-    heading: 'Why we grow our own',
+    heading: 'The grower-exporter advantage',
     points: [
       { title: 'Grown by us', text: 'We farm the land ourselves, from planting through to harvest.' },
       { title: 'Owned by us', text: 'Both farms are owned by Mangal India and built on our own investment.' },

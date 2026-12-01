@@ -147,7 +147,7 @@ export const pathways = {
     },
     {
       audience: 'International buyers',
-      text: 'Premium Indian fruits, vegetables and rice from a grower-exporter, with air export for fresh produce.',
+      text: 'Premium Indian fruits, vegetables and rice from a grower-exporter with its own farms.',
       cta: { label: 'Send an Export Enquiry', to: '/trade-with-us/international-buyers/' },
     },
     {

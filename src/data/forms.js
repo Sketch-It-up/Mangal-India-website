@@ -56,7 +56,7 @@ export const forms = {
       { name: 'product', label: 'Product', type: 'select', required: true, half: true, options: exportProducts },
       { name: 'packaging', label: 'Packaging', type: 'text', half: true },
       { name: 'quantity', label: 'Quantity', type: 'text', required: true, half: true },
-      { name: 'destination', label: 'Destination port / airport', type: 'text', required: true, half: true },
+      { name: 'destination', label: 'Destination port', type: 'text', required: true, half: true },
       { name: 'window', label: 'Target shipment window', type: 'text', half: true },
       { name: 'documents', label: 'Documents required', type: 'text' },
       { name: 'message', label: 'Message', type: 'textarea' },

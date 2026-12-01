@@ -109,10 +109,10 @@ export const routes = [
   {
     path: '/exports/mangoes-and-vegetables/',
     name: 'Mangoes & Vegetables',
-    title: 'Mango & Fresh Vegetable Air Export | Mangal India',
+    title: 'Mango & Fresh Vegetable Export | Mangal India',
     description:
-      'Premium Indian mangoes and fresh vegetables exported by air to Dubai and beyond. Send an air-export enquiry to Mangal India.',
-    h1: 'Premium mangoes and fresh vegetables, flown fresh.',
+      'Premium Indian mangoes and fresh vegetables exported to Dubai and beyond. Send an export enquiry to Mangal India.',
+    h1: 'Premium mangoes and fresh vegetables, exported fresh.',
   },
   {
     path: '/exports/dubai-wholesale-distribution/',
