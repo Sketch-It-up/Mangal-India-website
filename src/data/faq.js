@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: 'How experienced is Mangal India?',
-    a: 'More than eight years of experience, more than 400 containers traded and more than 20 products.',
+    a: 'More than eight years of experience, more than 400 containers traded every year and more than 20 products.',
   },
   {
     q: 'Where do you supply in India?',

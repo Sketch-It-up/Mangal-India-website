@@ -9,7 +9,7 @@ export const aboutPage = {
     'Mangal India is an importer and exporter of premium fresh and dry fruits. We import from 20 countries, supply commercial buyers across India through four owned wholesale distribution outlets and more than ten distribution centres, and export premium Indian fruits, vegetables and rice as a grower-exporter, beginning with Dubai.',
   whoWeAre: {
     heading: 'Who we are',
-    text: 'We are fruit traders, with more than eight years of experience and over 400 containers behind us. Our work is simple to describe and hard to do well: find premium produce, bring it to market in great condition and supply it to buyers who depend on us.',
+    text: 'We are fruit traders, with more than eight years of experience and over 400 containers traded every year. Our work is simple to describe and hard to do well: find premium produce, bring it to market in great condition and supply it to buyers who depend on us.',
   },
   range: {
     heading: 'A premium range',
@@ -204,7 +204,7 @@ export const dubaiShopPage = {
 
 export const indianBuyersPage = {
   intro:
-    'Source premium imported fruits and dry fruits from one partner with 8+ years of experience, 400+ containers traded and 10+ distribution centres.',
+    'Source premium imported fruits and dry fruits from one partner with 8+ years of experience, 400+ containers traded a year and 10+ distribution centres.',
   checklistHeading: 'Please send',
   checklist: ['Product', 'Quantity', 'Delivery city', 'Packaging', 'Timing'],
   secondaryCta: { label: 'Explore Fresh Fruits', to: '/products/fresh-fruits/' },

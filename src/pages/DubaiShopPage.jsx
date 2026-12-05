@@ -1,4 +1,3 @@
-import { CalendarClock, MapPin } from 'lucide-react'
 import ProduceArt from '@/components/art/ProduceArt'
 import EnquiryForm from '@/components/forms/EnquiryForm'
 import PageHero from '@/components/page/PageHero'
@@ -8,7 +7,6 @@ import Button from '@/components/ui/Button'
 import Container from '@/components/ui/Container'
 import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
-import Tbc from '@/components/ui/Tbc'
 import { dubaiShop } from '@/data/exports'
 import { dubaiShopPage } from '@/data/pages'
 import { routeByPath } from '@/data/routes'
@@ -90,33 +88,8 @@ export default function DubaiShopPage() {
 
       {/* Why Dubai */}
       <section className="bg-sage py-14 sm:py-20 lg:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading eyebrow="Our first export destination" title={page.why.heading} intro={page.why.text} />
-          </div>
-          <Reveal className="rounded-[1.75rem] bg-white p-7 shadow-card sm:p-9">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">Address and opening details</h3>
-            <dl className="mt-6 space-y-5">
-              <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-light text-gold-dark">
-                  <MapPin aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <div>
-                  <dt className="font-semibold text-forest">Address</dt>
-                  <dd className="mt-1 text-ink-muted">{dubaiShop.address ?? <Tbc label="center address" />}</dd>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-light text-gold-dark">
-                  <CalendarClock aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <div>
-                  <dt className="font-semibold text-forest">Opening</dt>
-                  <dd className="mt-1 text-ink-muted">{dubaiShop.openingDate ?? <Tbc label="opening date" />}</dd>
-                </div>
-              </div>
-            </dl>
-          </Reveal>
+        <Container>
+          <SectionHeading align="center" eyebrow="Our first export destination" title={page.why.heading} intro={page.why.text} />
         </Container>
       </section>
 

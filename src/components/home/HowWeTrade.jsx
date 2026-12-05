@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import Container from '@/components/ui/Container'
 import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
@@ -15,6 +15,10 @@ const FOREST = '#1E4D2B'
 // while scrolling and the steps light up one by one (GSAP ScrollTrigger, loaded on demand).
 export default function HowWeTrade() {
   const sectionRef = useRef(null)
+  const matchMediaRef = useRef(null)
+
+  // Undo the pin while React is still unmounting the page, before it removes any DOM nodes.
+  useLayoutEffect(() => () => matchMediaRef.current?.revert(), [])
 
   useEffect(() => {
     let cancelled = false
@@ -35,6 +39,7 @@ export default function HowWeTrade() {
       }
 
       matchMedia = gsap.matchMedia()
+      matchMediaRef.current = matchMedia
       matchMedia.add(PIN_QUERY, () => {
         const select = gsap.utils.selector(sectionRef.current)
         const circles = select('[data-step-circle]')
@@ -73,7 +78,11 @@ export default function HowWeTrade() {
     }
   }, [])
 
+  // GSAP pins by wrapping the section in its own "pin-spacer" element. The outer div keeps that
+  // wrapper inside a node React owns: without it, leaving the homepage made React try to remove
+  // the section from <main> after GSAP had moved it, which crashed every route change.
   return (
+    <div>
     <section ref={sectionRef} className="py-24 md:flex md:min-h-[calc(100vh-5rem)] md:items-center lg:py-28">
       <Container>
         <SectionHeading align="center" eyebrow="How We Trade" title={howWeTrade.heading} />
@@ -107,5 +116,6 @@ export default function HowWeTrade() {
         </ol>
       </Container>
     </section>
+    </div>
   )
 }

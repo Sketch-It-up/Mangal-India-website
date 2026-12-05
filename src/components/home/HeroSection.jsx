@@ -42,25 +42,25 @@ const themes = {
   brand: {
     base: 'bg-forest-900',
     glows: ['right-[-6%] top-[-30%] h-[80%] w-[55%] bg-leaf/30', 'bottom-[-40%] left-[-12%] h-[70%] w-[50%] bg-gold/20'],
-    word: '[-webkit-text-stroke:1.5px_rgba(255,255,255,0.09)]',
+    watermark: 'opacity-[0.10]',
     lines: 'text-white/[0.07]',
   },
   fresh: {
     base: 'bg-gradient-to-br from-[#F5F9EF] via-[#EAF3DE] to-[#D9E9C6]',
     glows: ['right-[2%] top-[-25%] h-[90%] w-[45%] bg-white/90', 'bottom-[-35%] left-[-10%] h-[60%] w-[45%] bg-leaf/25'],
-    word: '[-webkit-text-stroke:1.5px_rgba(30,77,43,0.11)]',
+    watermark: 'opacity-[0.08]',
     lines: 'text-forest/[0.06]',
   },
   dry: {
     base: 'bg-gradient-to-br from-[#FDF7F0] via-[#FBEBDA] to-[#F4D9BC]',
     glows: ['right-[2%] top-[-25%] h-[90%] w-[45%] bg-white/90', 'bottom-[-35%] left-[-10%] h-[60%] w-[45%] bg-tangerine/20'],
-    word: '[-webkit-text-stroke:1.5px_rgba(164,83,10,0.13)]',
+    watermark: 'opacity-[0.08]',
     lines: 'text-tangerine-dark/[0.07]',
   },
   exports: {
     base: 'bg-gradient-to-br from-[#FDFAF1] via-[#FBF0D6] to-[#F3E0AE]',
     glows: ['right-[2%] top-[-25%] h-[90%] w-[45%] bg-white/90', 'bottom-[-35%] left-[-10%] h-[60%] w-[45%] bg-gold/30'],
-    word: '[-webkit-text-stroke:1.5px_rgba(138,93,0,0.13)]',
+    watermark: 'opacity-[0.08]',
     lines: 'text-gold-dark/[0.07]',
   },
 }
@@ -80,13 +80,12 @@ const slides = [
     dark: true,
     eyebrow: site.hero.eyebrow,
     // The H1 is the client's exact wording; it stays on the first slide and is the page's only H1.
-    title: [{ text: 'Mangal India:', lead: true }, { text: 'The Leading Entity in' }, { text: 'Premium', underline: true }, { text: 'Fresh & Dry Fruits.' }],
+    title: [{ text: 'Mangal India:', lead: true }, { text: 'The Leading Company in' }, { text: 'Premium', underline: true }, { text: 'Fresh & Dry Fruits.' }],
     text: site.hero.subtext,
     ctas: [
       { label: 'Start a Trade Enquiry', to: '/contact/' },
       { label: 'Explore Our Global Map', to: '/global-network/', icon: Globe },
     ],
-    word: 'Global',
   },
   ...heroSlides.map((slide) => ({ ...slide, title: withAccent(slide.title, slide.accent) })),
 ]
@@ -216,15 +215,17 @@ function Slide({ slide, index, active }) {
           <div key={glow} className={cn('absolute rounded-full blur-[110px]', glow)} />
         ))}
         <Lines className={theme.lines} />
-        <div data-swiper-parallax="-45%" className="absolute bottom-[6%] right-[-2%] hidden sm:block">
-          <span
-            className={cn(
-              'select-none font-display text-[clamp(7rem,17vw,17rem)] font-bold uppercase leading-none tracking-tight text-transparent',
-              theme.word,
-            )}
-          >
-            {slide.word}
-          </span>
+        {/* Logo watermark (founder's request), in place of the outlined slide word. */}
+        <div data-swiper-parallax="-45%" className="absolute bottom-[-4%] right-[-2%] hidden sm:block">
+          <img
+            src="/images/brand/logo-watermark.png"
+            alt=""
+            width="384"
+            height="384"
+            loading="lazy"
+            draggable="false"
+            className={cn('h-auto w-[clamp(14rem,26vw,24rem)] select-none', theme.watermark)}
+          />
         </div>
       </div>
 
