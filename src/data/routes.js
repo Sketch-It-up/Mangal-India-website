@@ -8,14 +8,14 @@ export const routes = [
     title: 'Mangal India | Importer & Exporter of Premium Fruits',
     description:
       'Mangal India is a leading importer and exporter of premium fresh and dry fruits, sourcing from 20 countries and supplying buyers across India and Dubai.',
-    h1: 'Mangal India: The Leading Entity in Premium Fresh & Dry Fruits.',
+    h1: 'Mangal India: The Leading Company in Premium Fresh & Dry Fruits.',
   },
   {
     path: '/about/',
     name: 'About',
     title: 'About Mangal India | Importer & Exporter of Fruits',
     description:
-      'Eight-plus years, 400+ containers, 20 sourcing countries and 10+ distribution centres. Meet Mangal India, importer and exporter of premium fruits.',
+      'Eight-plus years, 400+ containers a year, 20 sourcing countries and 10+ distribution centres. Meet Mangal India, importer and exporter of premium fruits.',
     h1: 'An importer and exporter of premium fresh and dry fruits.',
   },
   {

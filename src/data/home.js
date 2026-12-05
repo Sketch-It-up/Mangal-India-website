@@ -16,7 +16,6 @@ export const heroSlides = [
     accent: 'around the world.',
     text: freshFruitsPage.intro,
     ctas: [{ label: 'Explore Fresh Fruits', to: '/products/fresh-fruits/' }, freshFruitsPage.cta],
-    word: 'Fresh',
     stage: {
       photo: '/images/hero/fresh.jpg',
       cutouts: ['cherries', 'mandarins', 'kiwi'],
@@ -31,7 +30,6 @@ export const heroSlides = [
     accent: 'twelve countries.',
     text: dryFruitsPage.intro,
     ctas: [{ label: 'Explore Dry Fruits', to: '/products/dry-fruits/' }, dryFruitsPage.cta],
-    word: 'Dry',
     stage: {
       photo: '/images/hero/dry.jpg',
       cutouts: ['almonds', 'pistachios', 'walnuts'],
@@ -46,7 +44,6 @@ export const heroSlides = [
     accent: 'to the world.',
     text: exportsPage.intro,
     ctas: [{ label: 'Explore Exports', to: '/exports/' }, exportsPage.secondaryCta],
-    word: 'Export',
     stage: {
       photo: '/images/hero/exports.jpg',
       cutouts: ['rice'],
@@ -102,7 +99,7 @@ export const whyUs = {
     { title: 'Global reach', text: 'Premium produce sourced from 20 countries.' },
     { title: 'Great quality', text: 'A premium selection, with specifications confirmed before every order.' },
     { title: 'Wide range', text: '20+ products across fresh and dry fruit, with Indian fruits, vegetables and rice for export.' },
-    { title: 'Proven scale', text: '400+ containers traded over 8+ years.' },
+    { title: 'Proven scale', text: '400+ containers traded every year, with 8+ years of experience.' },
     { title: 'Deep Indian reach', text: '10+ distribution centres and customers across India.' },
   ],
 }

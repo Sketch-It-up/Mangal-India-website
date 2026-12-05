@@ -28,6 +28,7 @@ function render({ path, title, description, noindex }) {
     `<meta property="og:title" content="${escape(title)}" data-rh="true" />`,
     `<meta property="og:description" content="${escape(description)}" data-rh="true" />`,
     url && `<meta property="og:url" content="${url}" data-rh="true" />`,
+    url && site.logo && `<meta property="og:image" content="${absolute(site.logo)}" data-rh="true" />`,
   ]
     .filter(Boolean)
     .join('\n    ')

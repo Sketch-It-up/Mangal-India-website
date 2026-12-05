@@ -18,7 +18,7 @@ export default function Footer() {
       <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-16 lg:grid-cols-[1.3fr_repeat(5,1fr)] lg:gap-8">
         <div className="col-span-2 max-w-xs lg:col-span-1">
           <Logo tone="light" size="lg" />
-          <p className="mt-6 font-display text-xl italic text-gold">{site.tagline}</p>
+          <p className="mt-6 text-balance font-display text-xl italic text-gold">{site.tagline}</p>
           <p className="mt-3 text-sm leading-relaxed text-white/65">
             Importer and exporter of premium fresh and dry fruits.
           </p>

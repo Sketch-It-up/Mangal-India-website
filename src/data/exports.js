@@ -18,6 +18,4 @@ export const freshExport = {
 
 export const dubaiShop = {
   offers: ['Premium fruits', 'Premium vegetables', 'Premium-quality dry fruits'],
-  address: null, // [CONFIRM: distribution center address]
-  openingDate: null, // [CONFIRM: opening date]
 }
