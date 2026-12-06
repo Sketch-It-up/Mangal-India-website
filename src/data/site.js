@@ -39,6 +39,6 @@ export const stats = [
   { value: 8, suffix: '+', label: 'Years of Experience', line: 'Over eight years of hands-on fruit trading.' },
   { value: 400, suffix: '+', label: 'Containers Traded per Year', line: 'More than 400 containers of premium produce handled every year.' },
   { value: 20, suffix: '+', label: 'Products', line: 'A wide range across fresh fruits, dry fruits and Indian exports, and growing.' },
-  { value: 20, suffix: '', label: 'Sourcing Countries', line: 'Premium produce sourced from 20 countries across six continents.' },
+  { value: 20, suffix: '+', label: 'Sourcing Countries', line: 'Premium produce sourced from 20 countries across six continents.' },
   { value: 10, suffix: '+', label: 'Distribution Centres in India', line: 'Backed by four owned wholesale distribution outlets and customers across India.' },
 ]

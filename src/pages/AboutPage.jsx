@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Warehouse } from 'lucide-react'
-import ProduceArt from '@/components/art/ProduceArt'
+import ProduceArt, { hasCutout } from '@/components/art/ProduceArt'
 import StatsBand from '@/components/home/StatsBand'
 import IndiaMap from '@/components/map/IndiaMap'
 import CountryChips from '@/components/page/CountryChips'
@@ -78,8 +78,8 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Our range" title={aboutPage.range.heading} />
             <p className="mt-5 text-[17px] leading-relaxed text-ink-muted">{aboutPage.range.text}</p>
             <ul className="mt-10 grid grid-cols-4 gap-3 sm:grid-cols-5">
-              {/* Only products with a photo; the rest would show a placeholder illustration. */}
-              {allProducts.filter((product) => product.image).map((product) => (
+              {/* Only products with a transparent cut-out; the rest would show a placeholder illustration. */}
+              {allProducts.filter((product) => hasCutout(product.art)).map((product) => (
                 <li key={product.slug}>
                   <Link
                     to={product.category === 'fresh' ? '/products/fresh-fruits/' : '/products/dry-fruits/'}

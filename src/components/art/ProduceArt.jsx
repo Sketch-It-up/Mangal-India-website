@@ -8,6 +8,9 @@ const cutouts = new Set([
   'dates', 'pistachios', 'almonds', 'walnuts', 'rice', 'mangoes',
 ])
 
+// True when a transparent photo cut-out exists for this art key.
+export const hasCutout = (type) => cutouts.has(type)
+
 const BROWN = '#6B4423'
 const LEAF = '#6BAA3C'
 

@@ -1,5 +1,5 @@
 // Product range (client feedback, November 2026). `origins` and `varieties` are as supplied
-// by the client; `photo: false` marks products still waiting for photography.
+// by the client. Every product has a photo in public/images/products/<slug>.jpg.
 
 const imagePath = (name) => `/images/products/${name}.jpg`
 
@@ -32,27 +32,27 @@ export const freshFruits = [
   },
 
   // Thai fruits
-  { slug: 'thai-mangoes', name: 'Thai Mangoes', line: 'Premium mangoes from Thailand for buyers who want an exotic line.', origins: ['Thailand'], group: 'thai', photo: 'mangoes' },
-  { slug: 'coconuts', name: 'Coconuts', line: 'Fresh Thai coconuts for retail, juice and hospitality buyers.', origins: ['Thailand'], group: 'thai', photo: false },
-  { slug: 'mangosteen', name: 'Mangosteen', line: 'Premium mangosteen, a prized exotic fruit from Thailand.', origins: ['Thailand'], group: 'thai', photo: false },
-  { slug: 'rambutan', name: 'Rambutan', line: 'Bright, sweet rambutan that stands out on any display.', origins: ['Thailand'], group: 'thai', photo: false },
-  { slug: 'durian', name: 'Durian', line: 'Premium Thai durian for specialist and exotic-fruit buyers.', origins: ['Thailand'], group: 'thai', photo: false },
-  { slug: 'tamarind', name: 'Tamarind', line: 'Sweet Thai tamarind for retail and repack buyers.', origins: ['Thailand'], group: 'thai', photo: false },
+  { slug: 'thai-mangoes', name: 'Thai Mangoes', line: 'Premium mangoes from Thailand for buyers who want an exotic line.', origins: ['Thailand'], group: 'thai', art: 'mangoes' },
+  { slug: 'coconuts', name: 'Coconuts', line: 'Fresh Thai coconuts for retail, juice and hospitality buyers.', origins: ['Thailand'], group: 'thai' },
+  { slug: 'mangosteen', name: 'Mangosteen', line: 'Premium mangosteen, a prized exotic fruit from Thailand.', origins: ['Thailand'], group: 'thai' },
+  { slug: 'rambutan', name: 'Rambutan', line: 'Bright, sweet rambutan that stands out on any display.', origins: ['Thailand'], group: 'thai' },
+  { slug: 'durian', name: 'Durian', line: 'Premium Thai durian for specialist and exotic-fruit buyers.', origins: ['Thailand'], group: 'thai' },
+  { slug: 'tamarind', name: 'Tamarind', line: 'Sweet Thai tamarind for retail and repack buyers.', origins: ['Thailand'], group: 'thai' },
 
   // More fresh fruits. [CONFIRM: origins with the client]
   { slug: 'plums', name: 'Plums', line: 'Premium imported plums for buyers who want range across the season.', group: 'more' },
-  { slug: 'blueberries', name: 'Blueberries', line: 'Premium blueberries for retail and hospitality buyers.', group: 'more', photo: false },
-  { slug: 'avocados', name: 'Avocados', line: 'Premium avocados for retail, food-service and hospitality demand.', group: 'more', photo: false },
+  { slug: 'blueberries', name: 'Blueberries', line: 'Premium blueberries for retail and hospitality buyers.', group: 'more' },
+  { slug: 'avocados', name: 'Avocados', line: 'Premium avocados for retail, food-service and hospitality demand.', group: 'more' },
   { slug: 'nectarines', name: 'Nectarines', line: 'Premium nectarines, the natural partner to plums in a stone-fruit offer.', group: 'more' },
-  { slug: 'peaches', name: 'Peaches', line: 'Premium peaches to complete a stone-fruit range.', group: 'more', photo: false },
-  { slug: 'persimmons', name: 'Persimmons', line: 'Premium persimmons, a distinctive seasonal line.', group: 'more', photo: false },
-].map(({ photo, group = 'core', ...product }) => ({
+  { slug: 'peaches', name: 'Peaches', line: 'Premium peaches to complete a stone-fruit range.', group: 'more' },
+  { slug: 'persimmons', name: 'Persimmons', line: 'Premium persimmons, a distinctive seasonal line.', group: 'more' },
+].map(({ art, group = 'core', ...product }) => ({
   ...product,
   group,
   category: 'fresh',
-  // `art` is the illustration / cut-out key used by ProduceArt (null: generic illustration).
-  art: photo === false ? null : (photo ?? product.slug),
-  image: photo === false ? null : imagePath(photo ?? product.slug),
+  // `art` is the illustration / cut-out key used by ProduceArt (defaults to the slug).
+  art: art ?? product.slug,
+  image: imagePath(product.slug),
   alt: `${product.name} premium quality (illustrative image).`,
 }))
 
@@ -74,14 +74,13 @@ export const dryFruits = [
     name: 'Dried Seeds',
     line: 'Premium dried seeds for wholesale and repack buyers. Tell us what you need and we will confirm availability.',
     group: 'seeds',
-    photo: false,
   },
-].map(({ photo, group = 'nuts', ...product }) => ({
+].map(({ group = 'nuts', ...product }) => ({
   ...product,
   group,
   category: 'dry',
   art: product.slug,
-  image: photo === false ? null : imagePath(product.slug),
+  image: imagePath(product.slug),
   alt: `${product.name} premium quality (illustrative image).`,
 }))
 
@@ -98,7 +97,7 @@ export const exportRange = ['Mangoes', 'Bananas', 'Onions', 'Pomegranates', 'Gra
 
 // Spices and plantation crops for export (change request round 2), grouped under their own
 // "Spices & Coffee" heading on the Exports page. Names only, no prices.
-// [CONFIRM: turmeric type — dried finger, powder or both; product photos]
+// [CONFIRM: turmeric type — dried finger, powder or both]
 export const spiceExports = [
   { slug: 'coffee-beans', name: 'Coffee Beans', line: 'Indian coffee beans for roasters, importers and distributors.' },
   { slug: 'turmeric', name: 'Turmeric', line: 'Indian turmeric, a staple spice for importers and food manufacturers.' },
@@ -107,7 +106,7 @@ export const spiceExports = [
   ...product,
   category: 'export',
   art: product.slug,
-  image: null,
+  image: imagePath(product.slug),
   alt: `${product.name} (illustrative image).`,
 }))
 

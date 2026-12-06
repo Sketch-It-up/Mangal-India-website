@@ -3,6 +3,7 @@ import PageHero from '@/components/page/PageHero'
 import Seo from '@/components/seo/Seo'
 import Button from '@/components/ui/Button'
 import Container from '@/components/ui/Container'
+import LogoWatermark from '@/components/ui/LogoWatermark'
 import Reveal from '@/components/ui/Reveal'
 import Tbc from '@/components/ui/Tbc'
 import { founder, founderMessage } from '@/data/founder'
@@ -19,8 +20,9 @@ export default function FounderMessagePage() {
       <Seo title={route.title} description={route.description} path={route.path} />
       <PageHero route={route} eyebrow="Founder’s Message" tight />
 
-      <section className="pb-16 sm:pb-24 lg:pb-32">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <section className="relative overflow-hidden pb-16 sm:pb-24 lg:pb-32">
+        <LogoWatermark className="right-[-10%] top-[22rem] w-[min(90vw,26rem)] lg:right-[-3%] lg:top-16 lg:w-[34rem]" />
+        <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-16">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <div className="relative mx-auto max-w-sm">
@@ -62,9 +64,10 @@ export default function FounderMessagePage() {
                 </Reveal>
               ))}
 
-              <Reveal as="figure" className="mt-16 rounded-[2rem] bg-sage px-7 py-10 sm:px-10">
-                <Quote aria-hidden="true" className="h-10 w-10 text-pomegranate" strokeWidth={1.5} />
-                <blockquote className="mt-4 font-display text-3xl font-semibold italic leading-snug text-pomegranate sm:text-4xl">
+              <Reveal as="figure" className="relative mt-16 overflow-hidden rounded-[2rem] bg-sage px-7 py-10 sm:px-10">
+                <LogoWatermark className="-bottom-6 -right-6 w-40 opacity-[0.08] sm:w-52" />
+                <Quote aria-hidden="true" className="relative h-10 w-10 text-pomegranate" strokeWidth={1.5} />
+                <blockquote className="relative mt-4 font-display text-3xl font-semibold italic leading-snug text-pomegranate sm:text-4xl">
                   {founder.pullQuote}
                 </blockquote>
               </Reveal>
