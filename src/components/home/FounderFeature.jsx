@@ -1,6 +1,7 @@
 import { ArrowRight, Quote } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import Container from '@/components/ui/Container'
+import LogoWatermark from '@/components/ui/LogoWatermark'
 import Reveal from '@/components/ui/Reveal'
 import Tbc from '@/components/ui/Tbc'
 import { founder } from '@/data/founder'
@@ -41,7 +42,8 @@ export default function FounderFeature() {
           {!founder.portrait && <Tbc label="professional portrait" className="absolute -bottom-2 right-0" />}
         </Reveal>
 
-        <div className="lg:order-1 lg:col-span-7">
+        <div className="relative isolate lg:order-1 lg:col-span-7">
+          <LogoWatermark className="-z-10 -left-4 top-1/2 w-[min(80vw,24rem)] -translate-y-1/2 lg:-left-10 lg:w-[30rem]" />
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf-dark">Founder’s Vision</p>
           <h2 className="mt-3 font-display text-3xl font-bold text-forest sm:text-4xl">{founderFeature.heading}</h2>
           <figure className="mt-8">
