@@ -29,7 +29,7 @@ export default function Footer() {
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white">{column.title}</h2>
             <ul className="mt-4 space-y-3 sm:space-y-2.5">
               {column.links.map((link) => (
-                <li key={link.to}>
+                <li key={link.label}>
                   <Link to={link.to} className="text-sm text-white/70 transition-colors hover:text-white">
                     {link.label}
                   </Link>

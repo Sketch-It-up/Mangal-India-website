@@ -12,6 +12,9 @@ import { routeByPath } from '@/data/routes'
 
 const route = routeByPath['/about/founder-message/']
 
+// Vertical positions (as a share of the section height) for the extra mobile watermarks.
+const MOBILE_WATERMARKS = ['left-[-12%] top-[26%]', 'right-[-12%] top-[46%]', 'left-[-12%] top-[66%]', 'right-[-12%] top-[84%]']
+
 // Founder's message (Section 6), published word for word. Editorial layout: portrait
 // sticky on the left (desktop), message in a 680px reading column with 20px body text.
 export default function FounderMessagePage() {
@@ -22,6 +25,11 @@ export default function FounderMessagePage() {
 
       <section className="relative overflow-hidden pb-16 sm:pb-24 lg:pb-32">
         <LogoWatermark className="right-[-10%] top-[22rem] w-[min(90vw,26rem)] lg:right-[-3%] lg:top-16 lg:w-[34rem]" />
+        {/* On mobile the message runs far below the portrait, so repeat the mark down the
+            reading column, alternating sides, to keep it behind the text all the way through. */}
+        {MOBILE_WATERMARKS.map((position) => (
+          <LogoWatermark key={position} className={`${position} w-[min(85vw,24rem)] lg:hidden`} />
+        ))}
         <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-16">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">

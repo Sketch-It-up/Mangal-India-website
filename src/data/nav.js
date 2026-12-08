@@ -97,6 +97,8 @@ export const footerNav = [
       { label: 'All Products', to: '/products/' },
       { label: 'Fresh Fruits', to: '/products/fresh-fruits/' },
       { label: 'Dry Fruits', to: '/products/dry-fruits/' },
+      { label: 'Mangoes', to: '/exports/mangoes-and-vegetables/' },
+      { label: 'Vegetables', to: '/exports/mangoes-and-vegetables/' },
     ],
   },
   {

@@ -138,14 +138,16 @@ export default function HeroVisual({ className = 'max-w-[360px] sm:max-w-[460px]
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.9, duration: 0.6 }}
-        className="absolute bottom-[-2%] left-[14%] hidden items-center gap-3 sm:flex rounded-2xl bg-white/95 px-4 py-3 shadow-lift backdrop-blur"
+        // Below lg the globe is small, so the card sits outside it on the left (compact, no icon)
+        // instead of covering the map; from lg it overlaps the globe's lower edge as designed.
+        className="absolute right-[103%] top-[58%] hidden max-w-[9rem] items-center gap-3 rounded-2xl bg-white/95 px-3 py-2 shadow-lift backdrop-blur sm:flex lg:bottom-[-2%] lg:left-[14%] lg:right-auto lg:top-auto lg:max-w-none lg:px-4 lg:py-3"
       >
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-leaf-light text-leaf-dark">
+        <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-leaf-light text-leaf-dark lg:flex">
           <Globe aria-hidden="true" className="h-5 w-5" />
         </span>
         <span className="leading-tight">
-          <span className="block font-display text-lg font-bold text-forest">20 countries</span>
-          <span className="block text-xs text-ink-muted">Six continents of sourcing</span>
+          <span className="block font-display text-base font-bold text-forest lg:text-lg">20+ countries</span>
+          <span className="block text-[11px] text-ink-muted lg:text-xs">Six continents of sourcing</span>
         </span>
       </motion.div>
 
@@ -154,12 +156,14 @@ export default function HeroVisual({ className = 'max-w-[360px] sm:max-w-[460px]
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.6 }}
         className={cn(
-          'absolute right-[-2%] top-[22%] hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-white shadow-lift sm:flex',
+          // Below lg it sits outside the globe on the right (between the orange and the mango)
+          // so it no longer covers the map; from lg it overlaps the globe's edge as designed.
+          'absolute left-[98%] top-[19%] hidden max-w-[9rem] items-center gap-2.5 rounded-2xl px-3 py-2 text-white shadow-lift sm:flex lg:left-auto lg:right-[-2%] lg:top-[22%] lg:max-w-none lg:px-3.5 lg:py-2.5',
           dark ? 'border border-white/20 bg-white/10 backdrop-blur-md' : 'bg-forest',
         )}
       >
-        <Warehouse aria-hidden="true" className="h-4 w-4 text-gold" />
-        <span className="text-xs font-semibold leading-tight">
+        <Warehouse aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-gold lg:block" />
+        <span className="text-[11px] font-semibold leading-tight lg:text-xs">
           Exporting to Dubai
           <span className="block font-normal text-white/70">Wholesale Distribution Center</span>
         </span>
